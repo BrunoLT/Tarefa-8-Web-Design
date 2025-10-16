@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal do Dragão Adormecido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Cabeçalho Principal -->
+    <header class="main-header">
+        <h1>Arsenal do Dragão Adormecido</h1>
+        <p id="typewriter-target">As melhores lâminas e malhas de todo o reino!</p>
+        <div class="header-controls">
+            <span id="welcome-message"></span>
+            <button id="theme-toggle" class="header-btn" title="Alternar entre modo claro e escuro">Alternar Tema</button>
+        </div>
+    </header>
+
+    <!-- Controles de Filtro, Busca e Ordenação -->
+    <section class="controls-container">
+        <div class="filter-controls">
+            <h3>Filtrar por Raridade:</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-rarity="all">Todos</button>
+                <button class="filter-btn" data-rarity="common">Comum</button>
+                <button class="filter-btn" data-rarity="uncommon">Incomum</button>
+                <button class="filter-btn" data-rarity="rare">Raro</button>
+                <button class="filter-btn" data-rarity="epic">Épico</button>
+                <button class="filter-btn" data-rarity="legendary">Lendário</button>
+            </div>
+        </div>
+        <div class="search-sort-controls">
+            <input type="text" id="search-input" placeholder="Buscar item pelo nome...">
+            <select id="sort-select">
+                <option value="default">Ordenar por...</option>
+                <option value="price-asc">Preço: Menor para Maior</option>
+                <option value="price-desc">Preço: Maior para Menor</option>
+                <option value="name-asc">Nome: A-Z</option>
+                <option value="name-desc">Nome: Z-A</option>
+            </select>
+            <button id="random-item-btn" class="header-btn">Item Surpresa</button>
+        </div>
+        <div id="item-count-container">
+            <p id="item-count">Exibindo 45 itens.</p>
+        </div>
+    </section>
+
+    <!-- Container Principal dos Itens -->
+    <main class="weapon-grid-container" id="weapon-grid">
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Espada Longa do Solstício</h2>
+            <p class="weapon-description">Forjada sob o sol do meio-dia, sua lâmina queima ao toque dos mortos-vivos.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 18</span>
+                <span class="stat">Velocidade: Média</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 250 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Machado de Guerra do Clã Urso</h2>
+            <p class="weapon-description">Pesado e brutal, capaz de fender escudos e armaduras com um único golpe.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 25</span>
+                <span class="stat">Velocidade: Lenta</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 180 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Adaga Sombria do Sussurro</h2>
+            <p class="weapon-description">Silenciosa e mortal. Dizem que sua lâmina ecoa os segredos de suas vítimas.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 12</span>
+                <span class="stat">Velocidade: Muito Rápida</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 400 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Arco Longo de Ébano</h2>
+            <p class="weapon-description">Feito da madeira mais nobre, suas flechas voam com precisão e poder mortais.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 20</span>
+                <span class="stat">Velocidade: Rápida</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 300 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-common">
+            <h2 class="weapon-name">Maça Estrela da Manhã</h2>
+            <p class="weapon-description">Perfeita para esmagar armaduras pesadas e crânios de orcs. Um clássico.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 22</span>
+                <span class="stat">Velocidade: Lenta</span>
+                <span class="stat">Raridade: Comum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 90 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-common">
+            <h2 class="weapon-name">Cajado do Arcanista Novato</h2>
+            <p class="weapon-description">Um cajado simples, mas com um cristal que amplifica magias elementais básicas.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 8 (mágico)</span>
+                <span class="stat">Velocidade: Média</span>
+                <span class="stat">Raridade: Comum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 75 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Lança de Centurião</h2>
+            <p class="weapon-description">Balanceada para arremesso ou combate corpo-a-corpo. Testada em mil batalhas.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 16</span>
+                <span class="stat">Velocidade: Média</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 110 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Besta de Repetição Gnômica</h2>
+            <p class="weapon-description">Uma maravilha da engenharia. Dispara três virotes antes de precisar recarregar.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 14 (por virote)</span>
+                <span class="stat">Velocidade: Rápida</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 550 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Martelo de Guerra Anão</h2>
+            <p class="weapon-description">Forjado nas profundezas da montanha. Tão teimoso e resistente quanto seus criadores.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 28</span>
+                <span class="stat">Velocidade: Muito Lenta</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 320 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Cimitarra das Dunas</h2>
+            <p class="weapon-description">Sua lâmina curva corta o vento e a carne com a mesma facilidade. Leve e veloz.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 15</span>
+                <span class="stat">Velocidade: Rápida</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 150 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Alabarda da Guarda Real</h2>
+            <p class="weapon-description">Arma versátil que combina o alcance de uma lança com o poder de um machado.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 20</span>
+                <span class="stat">Velocidade: Lenta</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 160 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Chicote de Couro de Basilisco</h2>
+            <p class="weapon-description">Flexível e perigoso, com um estalo que pode atordoar oponentes menos atentos.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 10</span>
+                <span class="stat">Velocidade: Muito Rápida</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 280 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Gadanha do Ceifador</h2>
+            <p class="weapon-description">Uma arma intimidadora, mais usada para colher almas do que trigo.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 24</span>
+                <span class="stat">Velocidade: Lenta</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 600 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-common">
+            <h2 class="weapon-name">Funda de Pastor Aprimorada</h2>
+            <p class="weapon-description">Não subestime seu poder. Com a munição certa, pode derrubar um gigante.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 8</span>
+                <span class="stat">Velocidade: Rápida</span>
+                <span class="stat">Raridade: Comum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 30 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-legendary">
+            <h2 class="weapon-name">Katana do Vento Cortante</h2>
+            <p class="weapon-description">Uma lâmina exótica de terras distantes. Seus golpes são rápidos como uma rajada de vento.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 19</span>
+                <span class="stat">Velocidade: Muito Rápida</span>
+                <span class="stat">Raridade: Lendária</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 1200 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Escudo Torre do Baluarte</h2>
+            <p class="weapon-description">Mais uma parede móvel do que um escudo. Impenetrável para flechas e golpes comuns.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 30</span>
+                <span class="stat">Mobilidade: Baixa</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 350 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Tridente dos Mares Profundos</h2>
+            <p class="weapon-description">Encontrado em um navio afundado, este tridente parece sempre úmido ao toque.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 17</span>
+                <span class="stat">Velocidade: Média</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 290 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-common">
+            <h2 class="weapon-name">Manoplas de Aço Reforçado</h2>
+            <p class="weapon-description">Transforma seus punhos em martelos. Ideal para brigas de taverna e para a linha de frente.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 10</span>
+                <span class="stat">Velocidade: Rápida</span>
+                <span class="stat">Raridade: Comum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 50 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Glaive Élfica da Floresta</h2>
+            <p class="weapon-description">Uma lâmina longa em uma haste, perfeitamente equilibrada para ataques graciosos e mortais.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 18</span>
+                <span class="stat">Velocidade: Média</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 170 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-legendary">
+            <h2 class="weapon-name">Livro de Feitiços Queimado</h2>
+            <p class="weapon-description">Apesar de danificado, ainda contém fragmentos de poder arcano. Cuidado ao manusear.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: Variável</span>
+                <span class="stat">Velocidade: Lenta</span>
+                <span class="stat">Raridade: Lendária</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: ???</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Claymore das Terras Altas</h2>
+            <p class="weapon-description">Uma espada de duas mãos tão grande que seu portador precisa de força e coragem para manejá-la.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 32</span>
+                <span class="stat">Velocidade: Muito Lenta</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 220 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Elmo de Aço Valiriano</h2>
+            <p class="weapon-description">Forjado com técnicas perdidas, este elmo é incrivelmente resistente e surpreendentemente leve.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 15</span>
+                <span class="stat">Tipo: Armadura de Cabeça</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 700 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-legendary">
+            <h2 class="weapon-name">Peitoral do Cavaleiro Dragão</h2>
+            <p class="weapon-description">Feito de escamas de dragão, oferece proteção superior contra fogo e ataques físicos.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 40</span>
+                <span class="stat">Tipo: Armadura de Torso</span>
+                <span class="stat">Raridade: Lendária</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 2500 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Grevas da Velocidade do Vento</h2>
+            <p class="weapon-description">Botas de couro encantadas que permitem ao usuário mover-se com agilidade e rapidez surpreendentes.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 8</span>
+                <span class="stat">Bônus: +10 Agilidade</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 450 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Amuleto do Guardião Ancestral</h2>
+            <p class="weapon-description">Um amuleto que pulsa com energia protetora, capaz de desviar um golpe mortal uma vez por dia.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Acessório</span>
+                <span class="stat">Efeito: Proteção Divina</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 900 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Anel de Regeneração Menor</h2>
+            <p class="weapon-description">Este anel simples fecha lentamente ferimentos pequenos ao longo do tempo. Essencial para aventureiros.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Anel</span>
+                <span class="stat">Efeito: Cura Lenta</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 200 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Poção de Cura Maior</h2>
+            <p class="weapon-description">Um frasco com líquido vermelho brilhante que restaura a vitalidade e fecha feridas graves instantaneamente.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Poção</span>
+                <span class="stat">Uso: Único</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 150 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-common">
+            <h2 class="weapon-name">Bomba de Fumaça Ninja</h2>
+            <p class="weapon-description">Cria uma nuvem de fumaça densa, perfeita para fugas rápidas ou emboscadas táticas.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Ferramenta</span>
+                <span class="stat">Uso: Único</span>
+                <span class="stat">Raridade: Comum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 40 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Shurikens Sibilantes</h2>
+            <p class="weapon-description">Estrelas de arremesso que emitem um assobio agudo ao cortar o ar, distraindo os inimigos.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 7 (por estrela)</span>
+                <span class="stat">Velocidade: Muito Rápida</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 80 moedas de ouro (kit c/ 5)</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Escudo de Carvalho Petrificado</h2>
+            <p class="weapon-description">Um escudo de madeira tão dura quanto pedra. Leva a marca de garras de alguma criatura poderosa.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 18</span>
+                <span class="stat">Tipo: Escudo Pesado</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 380 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-legendary">
+            <h2 class="weapon-name">Tomo do Conhecimento Proibido</h2>
+            <p class="weapon-description">A leitura deste livro pode revelar grandes segredos ou levar seu leitor à loucura. Venda por sua conta e risco.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Livro</span>
+                <span class="stat">Efeito: Desconhecido</span>
+                <span class="stat">Raridade: Lendária</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: Negociável</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Adaga de Sacrifício Ritualístico</h2>
+            <p class="weapon-description">Uma lâmina curva e ornamentada usada em rituais antigos. Parece sempre fria ao toque.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 13 (sombrio)</span>
+                <span class="stat">Velocidade: Rápida</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 520 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Botas de Salto Silencioso</h2>
+            <p class="weapon-description">Botas de couro macio que abafam completamente o som dos passos de quem as usa.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 4</span>
+                <span class="stat">Bônus: Furtividade</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 300 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Orbe do Vidente Cego</h2>
+            <p class="weapon-description">Um orbe de cristal que não mostra o futuro, mas revela a verdade presente, desfazendo ilusões.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Orbe</span>
+                <span class="stat">Efeito: Visão da Verdade</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 180 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Corrente com Cravos do Berserker</h2>
+            <p class="weapon-description">Uma arma imprevisível e brutal. Quanto mais ferido seu portador, mais dano ela causa.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 15+</span>
+                <span class="stat">Velocidade: Média</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 400 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Francisca de Arremesso</h2>
+            <p class="weapon-description">Um machado de arremesso perfeitamente balanceado, que retorna à mão do portador após um lançamento preciso. Magia básica, mas eficaz.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 14</span>
+                <span class="stat">Tipo: Arremesso</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 190 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Maul Esmagador de Titãs</h2>
+            <p class="weapon-description">Uma marreta de duas mãos feita de obsidiana pura. Cada golpe libera uma onda de choque que desequilibra os inimigos próximos.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 35 (em área)</span>
+                <span class="stat">Velocidade: Lenta</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 950 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Couro Sombrio de Assassino</h2>
+            <p class="weapon-description">Esta armadura de couro leve foi tingida com sombras, abafando o som e tornando o usuário quase invisível em locais escuros.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 18</span>
+                <span class="stat">Bônus: Furtividade Aprimorada</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 680 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Escudo Espelhado de Carapaça</h2>
+            <p class="weapon-description">Feito da carapaça de uma tartaruga dragão, este escudo pode refletir feitiços de volta ao seu conjurador uma vez por batalha.</p>
+            <div class="weapon-stats">
+                <span class="stat">Defesa: 25</span>
+                <span class="stat">Efeito: Reflexão Mágica</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 1100 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-legendary">
+            <h2 class="weapon-name">Espada Vorpal Amaldiçoada</h2>
+            <p class="weapon-description">Uma lâmina lendária que anseia por decapitar. Aumenta a chance de acerto crítico, mas sussurra loucuras na mente de seu portador.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano: 28</span>
+                <span class="stat">Efeito: Chance de Decapitar</span>
+                <span class="stat">Raridade: Lendária</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: Uma barganha com a sua sanidade</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Alaúde do Bardo Encantador</h2>
+            <p class="weapon-description">As melodias tocadas neste alaúde podem acalmar bestas ferozes ou inspirar coragem nos corações dos aliados mais covardes.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Instrumento</span>
+                <span class="stat">Efeito: Charme / Inspiração</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 550 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-uncommon">
+            <h2 class="weapon-name">Kit de Ladrão Mestre</h2>
+            <p class="weapon-description">Um conjunto de gazuas e ferramentas finas, criadas por um artesão gnômico. Aumenta drasticamente a chance de abrir fechaduras complexas.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Ferramenta</span>
+                <span class="stat">Bônus: Abrir Fechaduras</span>
+                <span class="stat">Raridade: Incomum</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 250 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-rare">
+            <h2 class="weapon-name">Flechas Farpadas de Gelo</h2>
+            <p class="weapon-description">Um conjunto de 10 flechas com pontas de cristal mágico. Ao atingir um alvo, elas explodem em gelo, reduzindo a velocidade do inimigo.</p>
+            <div class="weapon-stats">
+                <span class="stat">Dano Adicional: 8 (Gelo)</span>
+                <span class="stat">Efeito: Lentidão</span>
+                <span class="stat">Raridade: Rara</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 400 moedas de ouro (aljava)</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-epic">
+            <h2 class="weapon-name">Lanterna da Alma Errante</h2>
+            <p class="weapon-description">Esta lanterna não queima óleo, mas sim uma pequena chama espectral. Sua luz é capaz de revelar fantasmas, armadilhas e passagens secretas.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Ferramenta Mágica</span>
+                <span class="stat">Efeito: Visão Espectral</span>
+                <span class="stat">Raridade: Épica</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: 1300 moedas de ouro</span>
+            </div>
+        </div>
+
+        <div class="weapon-card rarity-legendary">
+            <h2 class="weapon-name">Coração de Golem de Magma</h2>
+            <p class="weapon-description">O núcleo ainda pulsante de um golem elemental. É um ingrediente lendário, necessário para forjar as mais poderosas armas de fogo.</p>
+            <div class="weapon-stats">
+                <span class="stat">Tipo: Material de Forja</span>
+                <span class="stat">Elemento: Fogo</span>
+                <span class="stat">Raridade: Lendária</span>
+            </div>
+            <div class="weapon-price">
+                <span>Preço: Sob consulta ao mestre ferreiro</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Janela Modal para Detalhes do Item (inicialmente oculta) -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-item-name">Nome do Item</h2>
+            <p id="modal-item-description">Descrição detalhada do item aparecerá aqui.</p>
+            <div id="modal-item-stats" class="weapon-stats">
+                <!-- Stats serão inseridos dinamicamente aqui -->
+            </div>
+            <div id="modal-item-price" class="weapon-price">
+                <!-- Preço será inserido dinamicamente aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão de Voltar ao Topo -->
+    <button id="back-to-top-btn" title="Voltar ao topo">&#8679;</button>
+
+    <!-- Inclusão do arquivo JavaScript -->
+    <!-- O atributo 'defer' garante que o script só será executado após o HTML ser completamente analisado -->
+    <script src="script.js" defer></script>
+</body>
+</html>
